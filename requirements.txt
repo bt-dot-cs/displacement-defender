@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+anthropic
+redisvl
+parallel-web
+python-dotenv

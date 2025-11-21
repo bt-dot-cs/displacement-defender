@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 Displacement Defender</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .learning-status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .learning-status.active {
+            display: block;
+        }
+
+        .learning-status.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .listing-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .listing-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .listing-url {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .listing-url:hover {
+            text-decoration: underline;
+        }
+
+        .decision-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .decision-section.active {
+            display: block;
+        }
+
+        .urgency-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .urgency-extreme {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .urgency-moderate {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+
+        .urgency-unknown {
+            background: #e2e3e5;
+            color: #383d41;
+            border: 2px solid #d6d8db;
+        }
+
+        .market-intel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .intel-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .intel-row:last-child {
+            border-bottom: none;
+        }
+
+        .intel-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .intel-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .email-preview {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .patterns-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .patterns-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .patterns-list li:before {
+            content: "📊";
+            position: absolute;
+            left: 0;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .quick-test {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quick-test button {
+            width: 100%;
+        }
+
+        .demo-flow {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .demo-flow h3 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .demo-flow ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .demo-flow li {
+            margin: 5px 0;
+        }
+
+        /* Learning Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .stat-card.extreme {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #fff 0%, #ffe5e8 100%);
+        }
+
+        .stat-card.moderate {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fff 0%, #fff8e1 100%);
+        }
+
+        .stat-card.unknown {
+            border-color: #6c757d;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-detail {
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .activity-feed.active {
+            display: block;
+        }
+
+        .activity-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            font-size: 14px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .activity-time {
+            color: #999;
+            font-size: 12px;
+            float: right;
+        }
+
+        .activity-icon {
+            margin-right: 8px;
+        }
+
+        /* Comparison View */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .comparison-side {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 3px solid #e0e0e0;
+        }
+
+        .comparison-side.extreme {
+            border-color: #dc3545;
+        }
+
+        .comparison-side.moderate {
+            border-color: #ffc107;
+        }
+
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .comparison-header h3 {
+            margin-bottom: 10px;
+        }
+
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 10;
+        }
+
+        /* Memory Status */
+        .memory-status {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .memory-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+
+        .memory-item h4 {
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .memory-item .value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Displacement Defender</h1>
+            <p class="tagline">Self-Improving AI Agent for Housing Search</p>
+        </header>
+
+        <!-- Demo Flow Instructions -->
+        <div class="demo-flow">
+            <h3>📋 Demo Flow</h3>
+            <ol>
+                <li><strong>Step 1:</strong> Search for listings (optional)</li>
+                <li><strong>Step 2:</strong> Click "Inject Learning" to load 140 samples</li>
+                <li><strong>Step 3:</strong> Click "Run Side-by-Side Comparison" for the WOW moment!</li>
+            </ol>
+            <button onclick="runFullDemo()" style="margin-top: 15px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                🎬 AUTO-RUN FULL DEMO (One Click!)
+            </button>
+        </div>
+
+        <!-- Step 1: Search -->
+        <div class="card">
+            <h2><span class="step-number">1</span> Search Listings</h2>
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g., Mission District, San Francisco" value="Mission District, San Francisco">
+                </div>
+                <div class="form-group">
+                    <label for="query">Search Query</label>
+                    <input type="text" id="query" placeholder="e.g., 1 bedroom under $2500" value="1 bedroom under $2500">
+                </div>
+                <button type="submit" id="searchBtn">
+                    🔍 Search Live Listings
+                </button>
+            </form>
+            <div id="searchResults" class="results-grid"></div>
+        </div>
+
+        <!-- Step 2: Inject Learning -->
+        <div class="card">
+            <h2><span class="step-number">2</span> Load Market Intelligence</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                Load synthetic historical data (140 samples across 3 neighborhoods) to enable self-improvement.
+            </p>
+            <button id="injectBtn" onclick="injectLearning()">
+                ✨ Inject Learning (140 Samples)
+            </button>
+            <div id="learningStatus" class="learning-status"></div>
+            
+            <!-- Memory Dashboard -->
+            <div id="memoryDashboard" style="display: none;">
+                <div class="memory-status">
+                    <h3 style="margin-bottom: 5px;">🧠 Agent Memory Status</h3>
+                    <p style="opacity: 0.9; font-size: 14px;">Learned patterns stored in memory</p>
+                    <div class="memory-grid" id="memoryGrid"></div>
+                </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div id="activityFeed" class="activity-feed"></div>
+        </div>
+
+        <!-- Step 3: Test Decision Making -->
+        <div class="card">
+            <h2><span class="step-number">3</span> Test Adaptive Decision Making</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                See how the agent adapts its strategy based on learned neighborhood patterns.
+            </p>
+            
+            <div class="quick-test">
+                <button onclick="testMissionDistrict()">
+                    🚨 Test Mission District<br><small>(Expected: EXTREME urgency)</small>
+                </button>
+                <button onclick="testSunsetDistrict()">
+                    ✅ Test Sunset District<br><small>(Expected: MODERATE urgency)</small>
+                </button>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <button onclick="runComparison()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    ⚡ Run Side-by-Side Comparison (THE MONEY SHOT!)
+                </button>
+            </div>
+
+            <!-- Comparison View -->
+            <div id="comparisonView" style="display: none; position: relative; margin-top: 30px;">
+                <div class="vs-badge">VS</div>
+                <div class="comparison-container" id="comparisonContainer"></div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3 style="margin-bottom: 15px;">Or Test Custom Listing:</h3>
+                <form id="decisionForm">
+                    <div class="form-group">
+                        <label for="listingTitle">Listing Title</label>
+                        <input type="text" id="listingTitle" placeholder="e.g., Cozy 1BR in Mission District">
+                    </div>
+                    <div class="form-group">
+                        <label for="listingLocation">Location</label>
+                        <input type="text" id="listingLocation" placeholder="e.g., Mission District, San Francisco, CA 94110">
+                    </div>
+                    <div class="form-group">
+                        <label for="listingDescription">Description</label>
+                        <textarea id="listingDescription" rows="3" placeholder="e.g., Rent-controlled unit with washer/dryer..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="listingPrice">Price</label>
+                        <input type="text" id="listingPrice" placeholder="e.g., $2,400/month">
+                    </div>
+                    <button type="submit">
+                        🤖 Get Agent Decision
+                    </button>
+                </form>
+            </div>
+
+            <div id="decisionResults" class="decision-section"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let activityLog = [];
+
+        // Activity Feed Functions
+        function logActivity(icon, message) {
+            const feed = document.getElementById('activityFeed');
+            feed.classList.add('active');
+            
+            const time = new Date().toLocaleTimeString();
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            item.innerHTML = `
+                <span class="activity-icon">${icon}</span>
+                ${message}
+                <span class="activity-time">${time}</span>
+            `;
+            
+            feed.insertBefore(item, feed.firstChild);
+            
+            // Keep only last 10 items
+            while (feed.children.length > 10) {
+                feed.removeChild(feed.lastChild);
+            }
+        }
+
+        // Update Memory Dashboard
+        async function updateMemoryDashboard() {
+            try {
+                const response = await fetch(`${API_BASE}/memory_status`);
+                const data = await response.json();
+                
+                if (data.neighborhoods_learned > 0) {
+                    const dashboard = document.getElementById('memoryDashboard');
+                    const grid = document.getElementById('memoryGrid');
+                    dashboard.style.display = 'block';
+                    
+                    grid.innerHTML = Object.entries(data.records).map(([neighborhood, info]) => {
+                        const urgencyClass = info.turnover_rate.toLowerCase();
+                        return `
+                            <div class="memory-item">
+                                <h4>${neighborhood}</h4>
+                                <div class="value">${info.avg_hours_on_market}h</div>
+                                <div style="font-size: 0.85em; opacity: 0.9;">${info.sample_size} samples</div>
+                                <div style="font-size: 0.75em; opacity: 0.8; margin-top: 5px;">${info.turnover_rate}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Failed to update dashboard:', error);
+            }
+        }
+
+        // Search Form Handler
+        document.getElementById('searchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('searchBtn');
+            const resultsDiv = document.getElementById('searchResults');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Searching...';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_BASE}/search_live`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        query: document.getElementById('query').value,
+                        location: document.getElementById('location').value,
+                        max_results: 5
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.results && data.results.length > 0) {
+                    resultsDiv.innerHTML = data.results.map(result => `
+                        <div class="listing-card">
+                            <h3>${result.title}</h3>
+                            <p>${result.description ? result.description.substring(0, 200) + '...' : 'No description'}</p>
+                            <a href="${result.url}" target="_blank" class="listing-url">View Listing →</a>
+                        </div>
+                    `).join('');
+                } else {
+                    resultsDiv.innerHTML = '<p>No results found.</p>';
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🔍 Search Live Listings';
+            }
+        });
+
+        // Inject Learning
+        async function injectLearning() {
+            const btn = document.getElementById('injectBtn');
+            const statusDiv = document.getElementById('learningStatus');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Loading...';
+            statusDiv.className = 'learning-status active';
+            statusDiv.innerHTML = 'Loading market intelligence...';
+            
+            logActivity('🧠', 'Starting learning injection...');
+
+            try {
+                logActivity('📡', 'Connecting to memory system...');
+                const response = await fetch(`${API_BASE}/inject_learning`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                logActivity('✅', `Loaded ${data.total_samples} historical samples`);
+                logActivity('🎯', `Learned ${data.learned_neighborhoods.length} neighborhoods`);
+                
+                statusDiv.className = 'learning-status active success';
+                statusDiv.innerHTML = `
+                    <strong>✅ ${data.message}</strong><br>
+                    <small>Learned neighborhoods: ${data.learned_neighborhoods.join(', ')}<br>
+                    Total samples: ${data.total_samples}</small>
+                `;
+                
+                // Update dashboard
+                await updateMemoryDashboard();
+                logActivity('💾', 'Memory dashboard updated');
+                
+            } catch (error) {
+                logActivity('❌', `Error: ${error.message}`);
+                statusDiv.className = 'learning-status active';
+                statusDiv.style.background = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+                statusDiv.innerHTML = `❌ Error: ${error.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '✨ Inject Learning (140 Samples)';
+            }
+        }
+
+        // Test Mission District
+        function testMissionDistrict() {
+            document.getElementById('listingTitle').value = 'Cozy 1BR in Mission District';
+            document.getElementById('listingLocation').value = 'Mission District, San Francisco, CA 94110';
+            document.getElementById('listingDescription').value = 'Rent-controlled unit with washer/dryer. Walk to BART. Available immediately.';
+            document.getElementById('listingPrice').value = '$2,400/month';
+            document.getElementById('decisionForm').dispatchEvent(new Event('submit'));
+        }
+
+        // Test Sunset District
+        function testSunsetDistrict() {
+            document.getElementById('listingTitle').value = 'Spacious Studio in Sunset';
+            document.getElementById('listingLocation').value = 'Sunset District, San Francisco, CA 94122';
+            document.getElementById('listingDescription').value = 'Quiet neighborhood, parking included. Cat-friendly.';
+            document.getElementById('listingPrice').value = '$1,950/month';
+            document.getElementById('decisionForm').dispatchEvent(new Event('submit'));
+        }
+
+        // Run Side-by-Side Comparison
+        async function runComparison() {
+            const view = document.getElementById('comparisonView');
+            const container = document.getElementById('comparisonContainer');
+            
+            view.style.display = 'block';
+            container.innerHTML = '<p style="text-align: center; grid-column: 1 / -1;">Loading comparison...</p>';
+            
+            logActivity('⚡', 'Starting side-by-side comparison...');
+
+            const missions = {
+                listing_title: 'Cozy 1BR in Mission District',
+                listing_description: 'Rent-controlled unit with washer/dryer. Walk to BART. Available immediately.',
+                location: 'Mission District, San Francisco, CA 94110',
+                price: '$2,400/month'
+            };
+
+            const sunset = {
+                listing_title: 'Spacious Studio in Sunset',
+                listing_description: 'Quiet neighborhood, parking included. Cat-friendly.',
+                location: 'Sunset District, San Francisco, CA 94122',
+                price: '$1,950/month'
+            };
+
+            try {
+                logActivity('🔍', 'Analyzing Mission District listing...');
+                const missionResponse = await fetch(`${API_BASE}/agent_decision`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(missions)
+                });
+                const missionData = await missionResponse.json();
+                
+                logActivity('🔍', 'Analyzing Sunset District listing...');
+                const sunsetResponse = await fetch(`${API_BASE}/agent_decision`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sunset)
+                });
+                const sunsetData = await sunsetResponse.json();
+                
+                logActivity('✅', 'Comparison complete! Check results below');
+
+                container.innerHTML = `
+                    ${renderComparisonSide(missionData, 'extreme')}
+                    ${renderComparisonSide(sunsetData, 'moderate')}
+                `;
+
+                // Scroll to comparison
+                view.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (error) {
+                logActivity('❌', `Comparison failed: ${error.message}`);
+                container.innerHTML = `<p style="color: red; grid-column: 1 / -1;">Error: ${error.message}</p>`;
+            }
+        }
+
+        // Full Auto Demo
+        async function runFullDemo() {
+            logActivity('🎬', 'Starting FULL AUTO DEMO...');
+            
+            // Step 1: Inject learning
+            await injectLearning();
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Step 2: Run comparison
+            logActivity('🎬', 'Running comparison in 2 seconds...');
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            await runComparison();
+            
+            logActivity('🎉', 'DEMO COMPLETE! Show this to judges!');
+        }
+
+        // Copy Email to Clipboard
+        function copyEmail(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Email copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        function renderComparisonSide(data, urgencyClass) {
+            const urgencyBadgeClass = `urgency-${data.market_intelligence.urgency_level.toLowerCase()}`;
+            return `
+                <div class="comparison-side ${urgencyClass}">
+                    <div class="comparison-header">
+                        <h3>${data.listing.neighborhood}</h3>
+                        <div class="urgency-badge ${urgencyBadgeClass}">
+                            ${data.market_intelligence.urgency_level}
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                        <h4 style="margin-bottom: 10px;">📊 Market Data</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div><strong>Avg Hours:</strong> ${data.market_intelligence.avg_hours_on_market}h</div>
+                            <div><strong>Samples:</strong> ${data.market_intelligence.sample_size}</div>
+                            <div><strong>Price:</strong> ${data.listing.price}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                        <h4 style="margin-bottom: 10px;">💡 Strategy</h4>
+                        <p style="font-size: 14px; line-height: 1.6;">${data.market_intelligence.strategic_advice}</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 6px;">
+                        <h4 style="margin-bottom: 10px;">📧 Email Tone</h4>
+                        <div style="font-size: 13px; max-height: 200px; overflow-y: auto; line-height: 1.5;">
+                            ${data.agent_decision.drafted_email.substring(0, 300)}...
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Decision Form Handler
+        document.getElementById('decisionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const resultsDiv = document.getElementById('decisionResults');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Analyzing...';
+            resultsDiv.className = 'decision-section active';
+            resultsDiv.innerHTML = '<p>Consulting agent memory...</p>';
+
+            const location = document.getElementById('listingLocation').value;
+            logActivity('🤖', `Analyzing listing in ${location}...`);
+
+            try {
+                logActivity('💭', 'Agent checking memory for patterns...');
+                
+                const response = await fetch(`${API_BASE}/agent_decision`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        listing_title: document.getElementById('listingTitle').value,
+                        listing_description: document.getElementById('listingDescription').value,
+                        location: location,
+                        price: document.getElementById('listingPrice').value
+                    })
+                });
+
+                const data = await response.json();
+                
+                logActivity('🎯', `Urgency: ${data.market_intelligence.urgency_level} (${data.market_intelligence.sample_size} samples)`);
+                logActivity('✍️', 'Claude generating adaptive email...');
+                logActivity('✅', 'Decision complete!');
+                
+                const urgencyClass = `urgency-${data.market_intelligence.urgency_level.toLowerCase()}`;
+                
+                resultsDiv.innerHTML = `
+                    <div class="market-intel">
+                        <h3>📊 Market Intelligence</h3>
+                        <div class="urgency-badge ${urgencyClass}">
+                            ${data.market_intelligence.urgency_level} URGENCY
+                        </div>
+                        <div class="intel-row">
+                            <span class="intel-label">Neighborhood:</span>
+                            <span class="intel-value">${data.listing.neighborhood}</span>
+                        </div>
+                        <div class="intel-row">
+                            <span class="intel-label">Avg Time on Market:</span>
+                            <span class="intel-value">${data.market_intelligence.avg_hours_on_market} hours</span>
+                        </div>
+                        <div class="intel-row">
+                            <span class="intel-label">Sample Size:</span>
+                            <span class="intel-value">${data.market_intelligence.sample_size} listings</span>
+                        </div>
+                        <div class="intel-row">
+                            <span class="intel-label">Strategy:</span>
+                            <span class="intel-value">${data.market_intelligence.strategic_advice}</span>
+                        </div>
+                        ${data.market_intelligence.learned_patterns.length > 0 ? `
+                            <div style="margin-top: 15px;">
+                                <strong>Learned Patterns:</strong>
+                                <ul class="patterns-list">
+                                    ${data.market_intelligence.learned_patterns.map(p => `<li>${p}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div>
+                        <h3 style="margin-bottom: 15px;">📧 Generated Email</h3>
+                        <div class="email-preview">${data.agent_decision.drafted_email}</div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #e7f3ff; border-radius: 8px; border-left: 4px solid #2196F3;">
+                        <strong>🧠 Self-Improvement Proof:</strong><br>
+                        ${data.self_improvement_proof}
+                    </div>
+                `;
+            } catch (error) {
+                logActivity('❌', `Error: ${error.message}`);
+                resultsDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '🤖 Get Agent Decision';
+            }
+        });
+    </script>
+</body>
+</html>
